@@ -48,7 +48,7 @@ export interface TSapV4 {
  */
 export interface TSapV4OData extends TOdataDummyInterface {
   entitySets: {
-    'com.sap.gateway.srvd.z_demo_orders.v0001.order_items': "com.sap.gateway.srvd.z_demo_orders.v0001.order_itemsType";
+    'order_items': "com.sap.gateway.srvd.z_demo_orders.v0001.order_itemsType";
   };
   entityTypes: {
     'com.sap.gateway.srvd.z_demo_orders.v0001.order_itemsType': {
@@ -57,6 +57,50 @@ export interface TSapV4OData extends TOdataDummyInterface {
       measures: TSapV4["com.sap.gateway.srvd.z_demo_orders.v0001"]["order_itemsType"]["measures"];
       navToMany: {};
       navToOne: {};
+      record: {
+        OrderNo: string;
+        ItemNo: string;
+        ScheduleNo: string;
+        Partner: string;
+        CustomerGroup: string;
+        DeliveryStatus: string;
+        OrderCurrency: string;
+        OrderAmount: number;
+        LocalCurrency: string;
+        LocalAmount: number;
+        Currency: string;
+        Amount: number;
+        StoreId: string;
+        bukrs: string;
+        StoreName: string;
+        ReferenceNo: string;
+        DeliveryNo: string;
+        Kind: string;
+        OrderDate?: Date;
+        PaymentMethod: string;
+        PaymentMethodText: string;
+        AccountNo: string;
+        DueDate?: Date;
+        DeliveryDate?: Date;
+        TaxId: string;
+        ProductLine: string;
+        country: string;
+        HoldReason: string;
+        HoldReasonText: string;
+        PaymentHold: string;
+        PaymentHoldText: string;
+        StoreStatus: string;
+        AccountManagerid: string;
+        region: string;
+        districtid: string;
+        KindText: string;
+        ItemText: string;
+        Text: string;
+        PostingDate?: Date;
+        shipmentlot: string;
+        FulfillmentStep: string;
+        ProductText: string;
+      };
     };
   };
   functions: {};
