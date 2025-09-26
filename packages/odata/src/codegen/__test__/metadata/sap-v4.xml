@@ -1,0 +1,913 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+    xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF" />
+    </edmx:Reference>
+    <edmx:Reference
+        Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL_TGW')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.z_demo_orders.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0" />
+            <EntityType Name="order_itemsType">
+                <Key>
+                    <PropertyRef Name="OrderNo" />
+                    <PropertyRef Name="ItemNo" />
+                    <PropertyRef Name="ScheduleNo" />
+                </Key>
+                <Property Name="OrderNo" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="ItemNo" Type="Edm.String" Nullable="false" MaxLength="4" />
+                <Property Name="ScheduleNo" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="Partner" Type="Edm.String" Nullable="false" MaxLength="10" />
+                <Property Name="CustomerGroup" Type="Edm.String" Nullable="false" MaxLength="10" />
+                <Property Name="DeliveryStatus" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="OrderCurrency" Type="Edm.String" Nullable="false" MaxLength="5" />
+                <Property Name="OrderAmount" Type="Edm.Decimal" Nullable="false" Precision="18"
+                    Scale="variable" />
+                <Property Name="LocalCurrency" Type="Edm.String" Nullable="false" MaxLength="5" />
+                <Property Name="LocalAmount" Type="Edm.Decimal" Nullable="false" Precision="18"
+                    Scale="variable" />
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" />
+                <Property Name="Amount" Type="Edm.Decimal" Nullable="false" Precision="13"
+                    Scale="variable" />
+                <Property Name="StoreId" Type="Edm.String" Nullable="false" MaxLength="10" />
+                <Property Name="bukrs" Type="Edm.String" Nullable="false" MaxLength="4" />
+                <Property Name="StoreName" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="ReferenceNo" Type="Edm.String" Nullable="false" MaxLength="16" />
+                <Property Name="DeliveryNo" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="Kind" Type="Edm.String" Nullable="false" MaxLength="2" />
+                <Property Name="OrderDate" Type="Edm.Date" />
+                <Property Name="PaymentMethod" Type="Edm.String" Nullable="false" MaxLength="10" />
+                <Property Name="PaymentMethodText" Type="Edm.String" Nullable="false" MaxLength="50" />
+                <Property Name="AccountNo" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="DueDate" Type="Edm.Date" />
+                <Property Name="DeliveryDate" Type="Edm.Date" />
+                <Property Name="TaxId" Type="Edm.String" Nullable="false" MaxLength="10" />
+                <Property Name="ProductLine" Type="Edm.String" Nullable="false" MaxLength="9" />
+                <Property Name="country" Type="Edm.String" Nullable="false" MaxLength="3" />
+                <Property Name="HoldReason" Type="Edm.String" Nullable="false" MaxLength="1" />
+                <Property Name="HoldReasonText" Type="Edm.String" Nullable="false"
+                    MaxLength="50" />
+                <Property Name="PaymentHold" Type="Edm.String" Nullable="false" MaxLength="1" />
+                <Property Name="PaymentHoldText" Type="Edm.String" Nullable="false"
+                    MaxLength="40" />
+                <Property Name="StoreStatus" Type="Edm.String" Nullable="false"
+                    MaxLength="30" />
+                <Property Name="AccountManagerid" Type="Edm.String" Nullable="false" MaxLength="15" />
+                <Property Name="region" Type="Edm.String" Nullable="false" MaxLength="10" />
+                <Property Name="districtid" Type="Edm.String" Nullable="false" MaxLength="20" />
+                <Property Name="KindText" Type="Edm.String" Nullable="false" MaxLength="20" />
+                <Property Name="ItemText" Type="Edm.String" Nullable="false" MaxLength="50" />
+                <Property Name="Text" Type="Edm.String" Nullable="false" MaxLength="20" />
+                <Property Name="PostingDate" Type="Edm.Date" />
+                <Property Name="shipmentlot" Type="Edm.String" Nullable="false" MaxLength="12" />
+                <Property Name="FulfillmentStep" Type="Edm.String" Nullable="false" MaxLength="4" />
+                <Property Name="ProductText" Type="Edm.String" Nullable="false" MaxLength="50" />
+            </EntityType>
+            <EntityContainer Name="Container">
+                <EntitySet Name="order_items"
+                    EntityType="com.sap.gateway.srvd.z_demo_orders.v0001.order_itemsType" />
+            </EntityContainer>
+            <Annotations Target="SAP__self.order_itemsType/OrderNo">
+                <Annotation Term="SAP__common.Label" String="Order Number" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_orderno_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.orderno'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Order No." />
+                <Annotation Term="SAP__common.QuickInfo" String="Number of a Sales Order" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/ItemNo">
+                <Annotation Term="SAP__common.Label" String="Item Number" />
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation Term="SAP__common.Heading" String="Itm" />
+                <Annotation Term="SAP__common.QuickInfo" String="Item Number in Sales Order" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/ScheduleNo">
+                <Annotation Term="SAP__common.IsDigitSequence" />
+                <Annotation Term="SAP__common.Label" String="Schedule Line" />
+                <Annotation Term="SAP__common.Heading" String="Sch" />
+                <Annotation Term="SAP__common.QuickInfo"
+                    String="Schedule Line of an Order Item" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/Partner">
+                <Annotation Term="SAP__common.Label" String="Partner" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_customer_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.partner'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="BPartner" />
+                <Annotation Term="SAP__common.QuickInfo" String="Business Partner Number" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/CustomerGroup">
+                <Annotation Term="SAP__common.Label" String="Customer Group" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_custgroup_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.customergroup'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Customer Group" />
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Group" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/DeliveryStatus">
+                <Annotation Term="SAP__common.Label" String="Delivery Status" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_dlvstatus_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.deliverystatus'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/OrderCurrency">
+                <Annotation Term="SAP__common.IsCurrency" />
+                <Annotation Term="SAP__common.Label" String="Order Currency" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Heading" String="Crcy" />
+                <Annotation Term="SAP__common.QuickInfo" String="Transaction Currency" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/OrderAmount">
+                <Annotation Term="SAP__common.Label" String="Order Amount" />
+                <Annotation Term="SAP__measures.ISOCurrency" Path="OrderCurrency" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/LocalCurrency">
+                <Annotation Term="SAP__common.IsCurrency" />
+                <Annotation Term="SAP__common.Label" String="Local Currency" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Heading" String="Crcy" />
+                <Annotation Term="SAP__common.QuickInfo" String="Currency Key" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/LocalAmount">
+                <Annotation Term="SAP__common.Label" String="Local Amount" />
+                <Annotation Term="SAP__measures.ISOCurrency" Path="LocalCurrency" />
+                <Annotation Term="SAP__aggregation.CustomAggregate" Qualifier="LocalAmount"
+                    String="Edm.Decimal" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/Currency">
+                <Annotation Term="SAP__common.IsCurrency" />
+                <Annotation Term="SAP__common.Label" String="Currency" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/Amount">
+                <Annotation Term="SAP__common.Label" String="Amount(EUR)" />
+                <Annotation Term="SAP__measures.ISOCurrency" Path="Currency" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/StoreId">
+                <Annotation Term="SAP__common.Label" String="Store Id" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_store_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.storeid'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/bukrs">
+                <Annotation Term="SAP__common.Label" String="Company Code" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Heading" String="CoCd" />
+                <Annotation Term="SAP__common.QuickInfo" String="Company Code" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/StoreName">
+                <Annotation Term="SAP__common.Label" String="Store Name" />
+                <Annotation Term="SAP__common.Heading" String="Name 3" />
+                <Annotation Term="SAP__common.QuickInfo" String="Name 3 of organization" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/ReferenceNo">
+                <Annotation Term="SAP__common.Label" String="Reference Number" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_refno_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.referenceno'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Reference" />
+                <Annotation Term="SAP__common.QuickInfo" String="Reference document number" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/DeliveryNo">
+                <Annotation Term="SAP__common.Label" String="Delivery Number" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Heading" String="Dlv.No." />
+                <Annotation Term="SAP__common.QuickInfo"
+                    String="Number of the Delivery" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/Kind">
+                <Annotation Term="SAP__common.Label" String="Kind" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_kind_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.kind'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="DT" />
+                <Annotation Term="SAP__common.QuickInfo" String="Kind of Order" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/OrderDate">
+                <Annotation Term="SAP__common.Label" String="Order Date" />
+                <Annotation Term="SAP__common.Heading" String="Ord. Date" />
+                <Annotation Term="SAP__common.QuickInfo" String="Order Date in Order" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/PaymentMethod">
+                <Annotation Term="SAP__common.Label" String="Payment Method" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_paymethod_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.paymentmethod'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/PaymentMethodText">
+                <Annotation Term="SAP__common.Label" String="Payment Method Description" />
+                <Annotation Term="SAP__common.Heading" String="Domain value" />
+                <Annotation Term="SAP__common.QuickInfo" String="Domain value" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/AccountNo">
+                <Annotation Term="SAP__common.Label" String="Account Number" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Heading" String="Account" />
+                <Annotation Term="SAP__common.QuickInfo" String="Account Number" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/DueDate">
+                <Annotation Term="SAP__common.Label" String="Due Date" />
+                <Annotation Term="SAP__common.Heading" String="Due" />
+                <Annotation Term="SAP__common.QuickInfo" String="Due date for net payment" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/DeliveryDate">
+                <Annotation Term="SAP__common.Label" String="Delivery Date" />
+                <Annotation Term="SAP__common.Heading" String="Dlv.Date" />
+                <Annotation Term="SAP__common.QuickInfo" String="Delivery Date" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/TaxId">
+                <Annotation Term="SAP__common.Label" String="Tax ID" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_taxid_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.taxid'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/ProductLine">
+                <Annotation Term="SAP__common.Label" String="Product Line" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/country">
+                <Annotation Term="SAP__common.Label" String="Store Country" />
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_country_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.country'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="C/R" />
+                <Annotation Term="SAP__common.QuickInfo" String="Country/Region Key" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/HoldReason">
+                <Annotation Term="SAP__common.Label" String="Hold Reason" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_hold_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.holdreason'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/HoldReasonText">
+                <Annotation Term="SAP__common.Label" String="Hold Reason Text" />
+                <Annotation Term="SAP__common.Heading" String="Name of Hold Reason" />
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Hold Reason" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/PaymentHold">
+                <Annotation Term="SAP__common.Label" String="Payment Hold" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_payhold_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.paymenthold'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/PaymentHoldText">
+                <Annotation Term="SAP__common.Label" String="Payment Hold Text" />
+                <Annotation Term="SAP__common.Heading" String="Name" />
+                <Annotation Term="SAP__common.QuickInfo" String="Name of Payment Hold" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/StoreStatus">
+                <Annotation Term="SAP__common.Label" String="Store Status" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_status_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.storestatus'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Status" />
+                <Annotation Term="SAP__common.QuickInfo" String="Individual Status of an Object" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/AccountManagerid">
+                <Annotation Term="SAP__common.Label" String="Account Manager ID" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_acctmgr_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.accountmanagerid'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/region">
+                <Annotation Term="SAP__common.Label" String="Region" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_region_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.region'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/districtid">
+                <Annotation Term="SAP__common.Label" String="District" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_district_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.districtid'/$metadata</String>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/KindText">
+                <Annotation Term="SAP__common.Label" String="Kind Text" />
+                <Annotation Term="SAP__common.Heading" String="Description" />
+                <Annotation Term="SAP__common.QuickInfo" String="Kind Text" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/ItemText">
+                <Annotation Term="SAP__common.Label" String="Item Text" />
+                <Annotation Term="SAP__common.Heading" String="Text" />
+                <Annotation Term="SAP__common.QuickInfo" String="Item text" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/shipmentlot">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Lot" />
+                <Annotation Term="SAP__common.QuickInfo" String="Shipment Lot" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/FulfillmentStep">
+                <Annotation Term="SAP__common.IsUpperCase" />
+                <Annotation Term="SAP__common.Label" String="Fulfillment Step" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/ProductText">
+                <Annotation Term="SAP__common.Label" String="Product Text" />
+                <Annotation Term="SAP__common.ValueListReferences">
+                    <Collection>
+                        <String>
+                            ../../../../srvd_f4/sap/z_demo_prodtext_vh/0001;ps='srvd-z_demo_orders-0001';va='com.sap.gateway.srvd.z_demo_orders.v0001.et-z_demo_analysis.producttext'/$metadata</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__common.Heading" String="Item Text" />
+                <Annotation Term="SAP__common.QuickInfo"
+                    String="Text of the Product (50 Characters)" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType">
+                <Annotation Term="SAP__common.Label" String="Group Line Items" />
+                <Annotation Term="SAP__UI.Facets">
+                    <Collection>
+                        <Record Type="SAP__UI.ReferenceFacet">
+                            <PropertyValue Property="Label" String="Group Line Items" />
+                            <PropertyValue Property="ID" String="GroupLineItems" />
+                            <PropertyValue Property="Target"
+                                AnnotationPath="@SAP__UI.Identification" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.HeaderInfo">
+                    <Record>
+                        <PropertyValue Property="TypeName" String="Group Line Item" />
+                        <PropertyValue Property="TypeNamePlural" String="Group Line Items" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__UI.Identification">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Customer Group" />
+                            <PropertyValue Property="Value" Path="CustomerGroup" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Partner" />
+                            <PropertyValue Property="Value" Path="Partner" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Kind Text" />
+                            <PropertyValue Property="Value" Path="KindText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Number" />
+                            <PropertyValue Property="Value" Path="OrderNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Item Number" />
+                            <PropertyValue Property="Value" Path="ItemNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Delivery Status" />
+                            <PropertyValue Property="Value" Path="DeliveryStatus" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Currency" />
+                            <PropertyValue Property="Value" Path="OrderCurrency" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Local Currency" />
+                            <PropertyValue Property="Value" Path="LocalCurrency" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Amount" />
+                            <PropertyValue Property="Value" Path="OrderAmount" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Local Amount" />
+                            <PropertyValue Property="Value" Path="LocalAmount" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Currency" />
+                            <PropertyValue Property="Value" Path="Currency" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Amount(EUR)" />
+                            <PropertyValue Property="Value" Path="Amount" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Store Id" />
+                            <PropertyValue Property="Value" Path="StoreId" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Company Code" />
+                            <PropertyValue Property="Value" Path="bukrs" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Store Name" />
+                            <PropertyValue Property="Value" Path="StoreName" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Reference Number" />
+                            <PropertyValue Property="Value" Path="ReferenceNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Delivery Number" />
+                            <PropertyValue Property="Value" Path="DeliveryNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Kind" />
+                            <PropertyValue Property="Value" Path="Kind" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Date" />
+                            <PropertyValue Property="Value" Path="OrderDate" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Payment Method" />
+                            <PropertyValue Property="Value" Path="PaymentMethod" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Payment Method Description" />
+                            <PropertyValue Property="Value" Path="PaymentMethodText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Account Number" />
+                            <PropertyValue Property="Value" Path="AccountNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Due Date" />
+                            <PropertyValue Property="Value" Path="DueDate" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Item Text" />
+                            <PropertyValue Property="Value" Path="ItemText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Delivery Date" />
+                            <PropertyValue Property="Value" Path="DeliveryDate" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Tax ID" />
+                            <PropertyValue Property="Value" Path="TaxId" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Product Line" />
+                            <PropertyValue Property="Value" Path="ProductLine" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Store Country" />
+                            <PropertyValue Property="Value" Path="country" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Hold Reason" />
+                            <PropertyValue Property="Value" Path="HoldReason" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Hold Reason Text" />
+                            <PropertyValue Property="Value" Path="HoldReasonText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Payment Hold" />
+                            <PropertyValue Property="Value" Path="PaymentHold" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Payment Hold Text" />
+                            <PropertyValue Property="Value" Path="PaymentHoldText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Store Status" />
+                            <PropertyValue Property="Value" Path="StoreStatus" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Account Manager ID" />
+                            <PropertyValue Property="Value" Path="AccountManagerid" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Product Text" />
+                            <PropertyValue Property="Value" Path="ProductText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Region" />
+                            <PropertyValue Property="Value" Path="region" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="District" />
+                            <PropertyValue Property="Value" Path="districtid" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.LineItem">
+                    <Collection>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Customer Group" />
+                            <PropertyValue Property="Value" Path="CustomerGroup" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Partner" />
+                            <PropertyValue Property="Value" Path="Partner" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Number" />
+                            <PropertyValue Property="Value" Path="OrderNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Item Number" />
+                            <PropertyValue Property="Value" Path="ItemNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Delivery Status" />
+                            <PropertyValue Property="Value" Path="DeliveryStatus" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Currency" />
+                            <PropertyValue Property="Value" Path="OrderCurrency" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Amount" />
+                            <PropertyValue Property="Value" Path="OrderAmount" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Local Currency" />
+                            <PropertyValue Property="Value" Path="LocalCurrency" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Local Amount" />
+                            <PropertyValue Property="Value" Path="LocalAmount" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Currency" />
+                            <PropertyValue Property="Value" Path="Currency" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Amount(EUR)" />
+                            <PropertyValue Property="Value" Path="Amount" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Store Id" />
+                            <PropertyValue Property="Value" Path="StoreId" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Company Code" />
+                            <PropertyValue Property="Value" Path="bukrs" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Store Name" />
+                            <PropertyValue Property="Value" Path="StoreName" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Reference Number" />
+                            <PropertyValue Property="Value" Path="ReferenceNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Delivery Number" />
+                            <PropertyValue Property="Value" Path="DeliveryNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Kind" />
+                            <PropertyValue Property="Value" Path="Kind" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Kind Text" />
+                            <PropertyValue Property="Value" Path="KindText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Order Date" />
+                            <PropertyValue Property="Value" Path="OrderDate" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Payment Method" />
+                            <PropertyValue Property="Value" Path="PaymentMethod" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Payment Method Description" />
+                            <PropertyValue Property="Value" Path="PaymentMethodText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Account Number" />
+                            <PropertyValue Property="Value" Path="AccountNo" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Due Date" />
+                            <PropertyValue Property="Value" Path="DueDate" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Item Text" />
+                            <PropertyValue Property="Value" Path="ItemText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Delivery Date" />
+                            <PropertyValue Property="Value" Path="DeliveryDate" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Tax ID" />
+                            <PropertyValue Property="Value" Path="TaxId" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Product Line" />
+                            <PropertyValue Property="Value" Path="ProductLine" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Store Country" />
+                            <PropertyValue Property="Value" Path="country" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Hold Reason" />
+                            <PropertyValue Property="Value" Path="HoldReason" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Hold Reason Text" />
+                            <PropertyValue Property="Value" Path="HoldReasonText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Payment Hold" />
+                            <PropertyValue Property="Value" Path="PaymentHold" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Payment Hold Text" />
+                            <PropertyValue Property="Value" Path="PaymentHoldText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Store Status" />
+                            <PropertyValue Property="Value" Path="StoreStatus" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Account Manager ID" />
+                            <PropertyValue Property="Value" Path="AccountManagerid" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Product Text" />
+                            <PropertyValue Property="Value" Path="ProductText" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="Region" />
+                            <PropertyValue Property="Value" Path="region" />
+                        </Record>
+                        <Record Type="SAP__UI.DataField">
+                            <PropertyValue Property="Label" String="District" />
+                            <PropertyValue Property="Value" Path="districtid" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__UI.SelectionFields">
+                    <Collection>
+                        <PropertyPath>CustomerGroup</PropertyPath>
+                        <PropertyPath>DeliveryStatus</PropertyPath>
+                        <PropertyPath>OrderNo</PropertyPath>
+                        <PropertyPath>Kind</PropertyPath>
+                        <PropertyPath>OrderDate</PropertyPath>
+                        <PropertyPath>PaymentMethod</PropertyPath>
+                        <PropertyPath>TaxId</PropertyPath>
+                        <PropertyPath>country</PropertyPath>
+                        <PropertyPath>ReferenceNo</PropertyPath>
+                        <PropertyPath>HoldReason</PropertyPath>
+                        <PropertyPath>PaymentHold</PropertyPath>
+                        <PropertyPath>StoreStatus</PropertyPath>
+                        <PropertyPath>AccountManagerid</PropertyPath>
+                        <PropertyPath>ProductText</PropertyPath>
+                        <PropertyPath>region</PropertyPath>
+                        <PropertyPath>districtid</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/order_items">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false" />
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true" />
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection />
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property"
+                                        PropertyPath="CustomerGroup" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="OrderAmount" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="LocalAmount" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Amount" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="bukrs" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="Kind" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="country" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="shipmentlot" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="FulfillmentStep" />
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue" />
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue Property="Url"
+                            String="../../../../default/iwbep/common/0001/$metadata" />
+                        <PropertyValue Property="CollectionPath" String="Currencies" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup"
+                            EnumMember="SAP__aggregation.RollupType/None" />
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering"
+                    Bool="true" />
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference"
+                            String="../../../../default/iwbep/common/0001/$metadata" />
+                        <PropertyValue Property="DocumentDescriptionCollection"
+                            String="MyDocumentDescriptions" />
+                        <PropertyValue Property="ArchiveFormat" Bool="true" />
+                        <PropertyValue Property="Border" Bool="true" />
+                        <PropertyValue Property="CoverPage" Bool="true" />
+                        <PropertyValue Property="FitToPage" Bool="true" />
+                        <PropertyValue Property="FontName" Bool="true" />
+                        <PropertyValue Property="FontSize" Bool="true" />
+                        <PropertyValue Property="Margin" Bool="true" />
+                        <PropertyValue Property="Signature" Bool="true" />
+                        <PropertyValue Property="ResultSizeDefault" Int="20000" />
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000" />
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/Text">
+                <Annotation Term="SAP__common.Label" String="Text" />
+                <Annotation Term="SAP__common.QuickInfo" String="Item text - 20 Characters" />
+            </Annotations>
+            <Annotations Target="SAP__self.order_itemsType/PostingDate">
+                <Annotation Term="SAP__common.Label" String="Posting Date" />
+                <Annotation Term="SAP__common.Heading" String="Pstng Date" />
+                <Annotation Term="SAP__common.QuickInfo" String="Posting Date in the Document" />
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
