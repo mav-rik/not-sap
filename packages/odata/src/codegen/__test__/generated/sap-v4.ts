@@ -20,7 +20,7 @@ export const sapV4Consts = {
   "com.sap.gateway.srvd.z_demo_orders.v0001": {
     "order_itemsType": {
       fields: ["OrderNo", "ItemNo", "ScheduleNo", "Partner", "CustomerGroup", "DeliveryStatus", "OrderCurrency", "OrderAmount", "LocalCurrency", "LocalAmount", "Currency", "Amount", "StoreId", "bukrs", "StoreName", "ReferenceNo", "DeliveryNo", "Kind", "OrderDate", "PaymentMethod", "PaymentMethodText", "AccountNo", "DueDate", "DeliveryDate", "TaxId", "ProductLine", "country", "HoldReason", "HoldReasonText", "PaymentHold", "PaymentHoldText", "StoreStatus", "AccountManagerid", "region", "districtid", "KindText", "ItemText", "Text", "PostingDate", "shipmentlot", "FulfillmentStep", "ProductText"] as const,
-      keys: ["OrderNo", "ItemNo", "ScheduleNo", "Partner", "CustomerGroup", "DeliveryStatus", "OrderCurrency", "OrderAmount", "LocalCurrency", "LocalAmount", "Currency", "Amount", "StoreId", "bukrs", "StoreName", "ReferenceNo", "DeliveryNo", "Kind", "OrderDate", "PaymentMethod", "PaymentMethodText", "AccountNo", "DueDate", "DeliveryDate", "TaxId", "ProductLine", "country", "HoldReason", "HoldReasonText", "PaymentHold", "PaymentHoldText", "StoreStatus", "AccountManagerid", "region", "districtid", "KindText", "ItemText", "Text", "PostingDate", "shipmentlot", "FulfillmentStep", "ProductText"] as const,
+      keys: ["OrderNo", "ItemNo", "ScheduleNo"] as const,
       measures: ["LocalAmount"] as const,
     },
   },
