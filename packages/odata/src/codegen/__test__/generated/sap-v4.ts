@@ -76,12 +76,12 @@ export interface TSapV4OData extends TOdataDummyInterface {
         ReferenceNo: string;
         DeliveryNo: string;
         Kind: string;
-        OrderDate?: Date;
+        OrderDate?: string;
         PaymentMethod: string;
         PaymentMethodText: string;
         AccountNo: string;
-        DueDate?: Date;
-        DeliveryDate?: Date;
+        DueDate?: string;
+        DeliveryDate?: string;
         TaxId: string;
         ProductLine: string;
         country: string;
@@ -96,7 +96,7 @@ export interface TSapV4OData extends TOdataDummyInterface {
         KindText: string;
         ItemText: string;
         Text: string;
-        PostingDate?: Date;
+        PostingDate?: string;
         shipmentlot: string;
         FulfillmentStep: string;
         ProductText: string;
@@ -128,7 +128,7 @@ export class SapV4 extends OData<TSapV4OData> {
     return instance.entitySet<T>(name)
   }
   private constructor(opts?: TODataOptions) {
-    super("sapV4", {...opts, path: "/odata/sap-v4"})
+    super("sapV4", {...opts, path: "/odata/path/sap-v4"})
   }
 }
 

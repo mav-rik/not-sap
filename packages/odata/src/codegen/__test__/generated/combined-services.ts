@@ -76,12 +76,12 @@ export interface TSapServiceOData extends TOdataDummyInterface {
         ReferenceNo: string;
         DeliveryNo: string;
         Kind: string;
-        OrderDate?: Date;
+        OrderDate?: string;
         PaymentMethod: string;
         PaymentMethodText: string;
         AccountNo: string;
-        DueDate?: Date;
-        DeliveryDate?: Date;
+        DueDate?: string;
+        DeliveryDate?: string;
         TaxId: string;
         ProductLine: string;
         country: string;
@@ -96,7 +96,7 @@ export interface TSapServiceOData extends TOdataDummyInterface {
         KindText: string;
         ItemText: string;
         Text: string;
-        PostingDate?: Date;
+        PostingDate?: string;
         shipmentlot: string;
         FulfillmentStep: string;
         ProductText: string;
