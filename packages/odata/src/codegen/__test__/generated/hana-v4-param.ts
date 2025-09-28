@@ -73,6 +73,8 @@ export interface THanaV4ParamOData extends TOdataDummyInterface {
         YEAR: string;
         Set?: Array<THanaV4ParamOData['entityTypes']['DemoDataService.MyPartnersType']['record']>;
       };
+      actions: never;
+      functions: never;
     };
     'DemoDataService.MyPartnersType': {
       keys: THanaV4Param["DemoDataService"]["MyPartnersType"]["keys"];
@@ -167,6 +169,8 @@ export interface THanaV4ParamOData extends TOdataDummyInterface {
         PersonalService_TaxQ4?: number;
         Parameters?: THanaV4ParamOData['entityTypes']['DemoDataService.MyPartnersParameters']['record'] | null;
       };
+      actions: never;
+      functions: never;
     };
   };
   complexTypes: {};

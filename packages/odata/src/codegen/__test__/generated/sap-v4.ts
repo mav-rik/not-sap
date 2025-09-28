@@ -101,6 +101,8 @@ export interface TSapV4OData extends TOdataDummyInterface {
         FulfillmentStep: string;
         ProductText: string;
       };
+      actions: never;
+      functions: never;
     };
   };
   complexTypes: {};

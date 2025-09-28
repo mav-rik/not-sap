@@ -101,6 +101,8 @@ export interface TSapServiceOData extends TOdataDummyInterface {
         FulfillmentStep: string;
         ProductText: string;
       };
+      actions: never;
+      functions: never;
     };
   };
   complexTypes: {};
@@ -198,6 +200,8 @@ export interface THanaServiceOData extends TOdataDummyInterface {
         YEAR: string;
         Set?: Array<THanaServiceOData['entityTypes']['DemoDataService.MyPartnersType']['record']>;
       };
+      actions: never;
+      functions: never;
     };
     'DemoDataService.MyPartnersType': {
       keys: THanaService["DemoDataService"]["MyPartnersType"]["keys"];
@@ -292,6 +296,8 @@ export interface THanaServiceOData extends TOdataDummyInterface {
         PersonalService_TaxQ4?: number;
         Parameters?: THanaServiceOData['entityTypes']['DemoDataService.MyPartnersParameters']['record'] | null;
       };
+      actions: never;
+      functions: never;
     };
   };
   complexTypes: {};
