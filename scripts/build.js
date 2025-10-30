@@ -317,15 +317,48 @@ async function run() {
     }
   }
 
+  // Clean dist directories first
+  for (const ws of workspaces) {
+    await $`rm -rf packages/${ws}/dist`;
+  }
+
+  // Step 1: Build types first (so dependent packages can find them)
+  if (types) {
+    step('Building types first (for dependencies)...');
+    for (const ws of workspaces) {
+      const builds = getBuildOptions(ws);
+      for (const build of builds) {
+        // Skip type generation for raw copies and Vite builds (Vite handles its own types)
+        if (build.type === 'raw-vue' || build.type === 'raw-copy' || build.bundler === 'vite')
+          continue;
+        if (build.dts === false) continue;
+        for (const entry of build.entries) {
+          const config = {
+            input: `packages/${ws}/${entry}`,
+            external: [ ...(build.external || []),  ...(externals.get(ws) || []) ],
+            plugins: [dtsPlugin()],
+          };
+          const outputName = build.output || entry.split('/')[1]
+          const output = {
+            dir: `packages/${ws}/dist`,
+            entryFileNames: `${outputName.replace(/\.ts$/, '')}.d.ts`,
+          };
+          const bundle = await rollup(config);
+          await bundle.write(output);
+          await bundle.close();
+          done(`Built types for ${ws}/${entry}`);
+        }
+      }
+    }
+  }
+
   // Track Vue files for each workspace
   const workspaceVueFiles = new Map();
 
+  // Step 2: Build all the code
   for (const ws of workspaces) {
     const builds = getBuildOptions(ws);
     step(`Building ${file(ws)}...`);
-
-    // Clean dist only once per workspace
-    await $`rm -rf packages/${ws}/dist`;
 
     let allVueFiles = [];
 
@@ -396,35 +429,6 @@ async function run() {
       // Create index.d.ts for TypeScript definitions
       if (ws === 'ui') {
         await createIndexDts(ws, allVueFiles);
-      }
-    }
-  }
-
-  if (types) {
-    step('Building types...');
-    for (const ws of workspaces) {
-      const builds = getBuildOptions(ws);
-      for (const build of builds) {
-        // Skip type generation for raw copies and Vite builds (Vite handles its own types)
-        if (build.type === 'raw-vue' || build.type === 'raw-copy' || build.bundler === 'vite')
-          continue;
-        if (build.dts === false) continue;
-        for (const entry of build.entries) {
-          const config = {
-            input: `packages/${ws}/${entry}`,
-            external: [ ...(build.external || []),  ...(externals.get(ws) || []) ],
-            plugins: [dtsPlugin()],
-          };
-          const outputName = build.output || entry.split('/')[1]
-          const output = {
-            dir: `packages/${ws}/dist`,
-            entryFileNames: `${outputName.replace(/\.ts$/, '')}.d.ts`,
-          };
-          const bundle = await rollup(config);
-          await bundle.write(output);
-          await bundle.close();
-          done(`Built types for ${ws}/${entry}`);
-        }
       }
     }
   }
