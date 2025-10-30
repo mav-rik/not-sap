@@ -134,7 +134,8 @@
         "src/composables.ts"
       ],
       "external": [
-        "vunor/theme"
+        "vunor/theme",
+        "notsapui"
       ],
       "bundler": "vite",
       "vue": true,

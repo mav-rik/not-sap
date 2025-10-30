@@ -1,4 +1,4 @@
-import { TOdataDummyInterface, TODataParams } from "notsapodata/odata";
+import type { TOdataDummyInterface, TODataParams } from "../index";
 import { Metadata } from "./metadata";
 import { EntityType } from "./entity-type";
 import { EntityExpand } from "./entity-expand";

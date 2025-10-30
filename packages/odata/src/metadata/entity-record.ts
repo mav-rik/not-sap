@@ -1,4 +1,4 @@
-import { TOdataDummyInterface } from "notsapodata/odata";
+import type { TOdataDummyInterface } from "../index";
 import { Metadata } from "./metadata";
 import { EntitySet } from "./entity-set";
 import { EntityWrapper } from "./entity-wrapper";
